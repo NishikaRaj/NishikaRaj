@@ -1,14 +1,8 @@
-<!-- Put this repo at github.com/NishikaRaj/NishikaRaj (public). Keep the assets/ folder next to this file. Replace YOUR_* placeholders. -->
+<!-- Put this repo at github.com/NishikaRaj/NishikaRaj (public). Keep the assets/ folder next to this file. -->
 
 <div align="center">
 
-<img src="./assets/banner.svg" alt="Nishika, AI/ML engineer. Aurora gradient banner with a flowing audio waveform." width="100%" />
-
-<br/>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-22d3ee?style=for-the-badge&logo=linkedin&logoColor=07070f&labelColor=07070f)](https://linkedin.com/in/YOUR_LINKEDIN)
-[![Email](https://img.shields.io/badge/Email-ff5e9c?style=for-the-badge&logo=gmail&logoColor=07070f&labelColor=07070f)](mailto:YOUR_EMAIL)
-[![Portfolio](https://img.shields.io/badge/Portfolio-8b6cff?style=for-the-badge&logo=vercel&logoColor=07070f&labelColor=07070f)](https://YOUR_PORTFOLIO)
+<img src="./assets/banner.svg" alt="Nishika, AI/ML engineer. Aurora banner with a drifting neural constellation." width="100%" />
 
 </div>
 
@@ -19,10 +13,9 @@
 ```python
 class Nishika:
     role      = "AI/ML engineer in the making"
-    focus     = ["Deep Learning", "Computer Vision", "Applied ML", "Data Systems"]
+    focus     = ["Deep Learning", "Applied ML", "Data Systems"]
     building  = "end-to-end ML products people can actually use"
-    exploring = ["LLMs & RAG", "MLOps", "Speech & audio AI"]
-    fuel      = "chai, curiosity, and 2 AM debugging"
+    exploring = ["LLMs & RAG", "MLOps"]
 
     def say_hi(self):
         return "Let's build something intelligent together."
@@ -32,9 +25,8 @@ class Nishika:
 <summary><b>Current mission</b></summary>
 <br/>
 
-- Speech emotion recognition and audio ML
 - Digital twins, simulations and data dashboards
-- Clustering and computer vision experiments
+- Reinforcement learning agents (NeuralQuest)
 - Hackathons (including SIH) and team builds, shipping fast
 
 </details>
@@ -93,7 +85,7 @@ class Nishika:
 <td><a href="https://github.com/NishikaRaj/NeuralQuest"><img src="./assets/project-6.svg" alt="NeuralQuest: deep reinforcement learning agents" width="430" /></a></td>
 </tr>
 <tr>
-<td colspan="2" align="center"><a href="mailto:YOUR_EMAIL"><img src="./assets/project-7.svg" alt="Your idea here: get in touch" width="430" /></a></td>
+<td colspan="2" align="center"><img src="./assets/project-7.svg" alt="Your idea here" width="430" /></td>
 </tr>
 </table>
 

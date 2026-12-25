@@ -127,42 +127,74 @@ def rpath(pts, closed=False, r=12):
 
 # ------------------------------------------------------------------ banner
 def banner():
-    W, H, u = 1000, 340, "bn"
+    W, H, u = 1000, 380, "bn"
     rnd = random.Random(8)
-    ad, ab = aurora(u, W, H, .55)
+    ad, ab = aurora(u, W, H, .6)
     defs = (ad + f'<linearGradient id="{u}name" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="650" y2="0" spreadMethod="reflect">'
             f'<stop offset="0" stop-color="{VI}"/><stop offset=".5" stop-color="{CY}"/><stop offset="1" stop-color="{RO}"/>'
             f'<animate attributeName="x1" values="250;1050" dur="12s" repeatCount="indefinite"/><animate attributeName="x2" values="650;1450" dur="12s" repeatCount="indefinite"/></linearGradient>'
-            f'<linearGradient id="{u}h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="{VI}"/><stop offset=".5" stop-color="{CY}"/><stop offset="1" stop-color="{RO}"/></linearGradient>')
+            f'<linearGradient id="{u}h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="{VI}"/><stop offset=".5" stop-color="{CY}"/><stop offset="1" stop-color="{RO}"/></linearGradient>'
+            f'<linearGradient id="{u}ln" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="{VI}" stop-opacity="0"/><stop offset=".5" stop-color="{CY}"/><stop offset="1" stop-color="{RO}" stop-opacity="0"/></linearGradient>'
+            f'<filter id="{u}ng" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>')
     p = [f'<rect width="{W}" height="{H}" fill="{INK}"/>', ab, stars(W, H, 40, 2)]
-    for base in (70, 125, 238):
+    # neural constellation wings (nodes drift, connecting lines follow)
+    nodes = []
+    for lo, hi in ((20, 300), (700, 980)):
+        for _ in range(15):
+            x, y = rnd.uniform(lo, hi), rnd.uniform(24, 292)
+            frames = [(x, y), (x + rnd.uniform(-16, 16), y + rnd.uniform(-16, 16)), (x + rnd.uniform(-16, 16), y + rnd.uniform(-16, 16))]
+            frames.append(frames[0])
+            nodes.append(frames)
+    seq = lambda fr, k: ";".join(f"{f[k]:.1f}" for f in fr)
+    for i in range(len(nodes)):
+        for j in range(i + 1, len(nodes)):
+            (x1, y1), (x2, y2) = nodes[i][0], nodes[j][0]
+            if math.hypot(x1 - x2, y1 - y2) < 125:
+                p.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="url(#{u}h)" stroke-width="1" stroke-opacity=".32">'
+                         f'<animate attributeName="x1" values="{seq(nodes[i], 0)}" dur="16s" repeatCount="indefinite"/><animate attributeName="y1" values="{seq(nodes[i], 1)}" dur="16s" repeatCount="indefinite"/>'
+                         f'<animate attributeName="x2" values="{seq(nodes[j], 0)}" dur="16s" repeatCount="indefinite"/><animate attributeName="y2" values="{seq(nodes[j], 1)}" dur="16s" repeatCount="indefinite"/></line>')
+    for i, fr in enumerate(nodes):
+        col = [CY, VI, RO][i % 3]
+        for r, o, c in ((6, .18, col), (2.6, .9, TXT)):
+            p.append(f'<circle cx="{fr[0][0]:.1f}" cy="{fr[0][1]:.1f}" r="{r}" fill="{c}" opacity="{o}">'
+                     f'<animate attributeName="cx" values="{seq(fr, 0)}" dur="16s" repeatCount="indefinite"/><animate attributeName="cy" values="{seq(fr, 1)}" dur="16s" repeatCount="indefinite"/></circle>')
+    for base in (96, 262):
         vs = []
         for _ in range(3):
-            a = [base + rnd.uniform(-45, 45) for _ in range(5)]
-            vs.append(f"M0 {a[0]:.0f} C160 {a[1]:.0f},330 {a[2]:.0f},500 {a[3]:.0f} S840 {a[4]:.0f},1000 {base + rnd.uniform(-30, 30):.0f}")
-        p.append(f'<path d="{vs[0]}" fill="none" stroke="url(#{u}h)" stroke-width="1.4" opacity=".35"><animate attributeName="d" values="{vs[0]};{vs[1]};{vs[2]};{vs[0]}" dur="{rnd.uniform(13, 19):.0f}s" repeatCount="indefinite"/></path>')
-    for _ in range(26):
-        x, y = rnd.uniform(20, 980), rnd.uniform(60, 280)
-        p.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(1, 2.6):.1f}" fill="{TXT}" opacity="0">'
-                 f'<animate attributeName="opacity" values="0;.7;0" dur="{rnd.uniform(4, 8):.1f}s" begin="-{rnd.uniform(0, 8):.1f}s" repeatCount="indefinite"/>'
-                 f'<animateTransform attributeName="transform" type="translate" values="0,0;0,-34" dur="{rnd.uniform(4, 8):.1f}s" begin="-{rnd.uniform(0, 8):.1f}s" repeatCount="indefinite"/></circle>')
+            a_ = [base + rnd.uniform(-40, 40) for _ in range(5)]
+            vs.append(f"M0 {a_[0]:.0f} C160 {a_[1]:.0f},330 {a_[2]:.0f},500 {a_[3]:.0f} S840 {a_[4]:.0f},1000 {base + rnd.uniform(-30, 30):.0f}")
+        p.append(f'<path d="{vs[0]}" fill="none" stroke="url(#{u}h)" stroke-width="1.3" opacity=".3"><animate attributeName="d" values="{vs[0]};{vs[1]};{vs[2]};{vs[0]}" dur="{rnd.uniform(14, 19):.0f}s" repeatCount="indefinite"/></path>')
+    # role pill
+    p.append(f'<rect x="382" y="30" width="236" height="32" rx="16" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".2"/>'
+             f'<circle cx="402" cy="46" r="4" fill="{MI}"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>'
+             f'<circle cx="402" cy="46" r="4" fill="none" stroke="{MI}"><animate attributeName="r" values="4;11" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle>'
+             f'<text x="418" y="51" font-size="12" letter-spacing="4" font-weight="600" fill="{TXT}">AI / ML ENGINEER</text>')
+    # name with glow
+    p.append(f'<text x="500" y="186" text-anchor="middle" font-size="118" font-weight="300" letter-spacing="-3" fill="url(#{u}name)" filter="url(#{u}ng)" opacity=".5">Nishika</text>')
     p.append(f'<g><animateTransform attributeName="transform" type="translate" from="0,22" to="0,0" dur="1.4s" fill="freeze"/>'
-             f'<text x="500" y="176" text-anchor="middle" font-size="108" font-weight="300" letter-spacing="-3" fill="url(#{u}name)">Nishika'
+             f'<text x="500" y="186" text-anchor="middle" font-size="118" font-weight="300" letter-spacing="-3" fill="url(#{u}name)">Nishika'
              f'<animate attributeName="opacity" from="0" to="1" dur="1.4s" fill="freeze"/></text></g>')
-    p.append(f'<text x="500" y="216" text-anchor="middle" font-size="14" letter-spacing="9" fill="{MUT}" font-weight="500">AI  /  ML  ENGINEER</text>')
-    p.append(fade_ticker(["teaching machines to listen.", "teaching machines to see.", "teaching machines to predict.", "turning raw data into decisions."],
-                         500, 256, 16, f'text-anchor="middle" font-size="22" font-style="italic" fill="{TXT}" {SERIF}'))
+    p.append(f'<rect x="380" y="212" width="240" height="2" rx="1" fill="url(#{u}ln)" opacity=".55"/>'
+             f'<rect x="380" y="211" width="90" height="4" rx="2" fill="url(#{u}ln)"><animate attributeName="x" values="380;530;380" dur="4s" repeatCount="indefinite"/></rect>')
+    # focus chips
+    chips = [("Deep Learning", CY), ("Applied ML", VI), ("Data Systems", MI), ("Reinforcement Learning", RO)]
+    widths = [len(t) * 7.2 + 44 for t, _ in chips]
+    x = (W - (sum(widths) + 10 * (len(chips) - 1))) / 2
+    for (t, c), w in zip(chips, widths):
+        p.append(f'<rect x="{x:.0f}" y="236" width="{w:.0f}" height="30" rx="15" fill="{c}" fill-opacity=".1" stroke="{c}" stroke-opacity=".4"/>'
+                 f'<circle cx="{x + 17:.0f}" cy="251" r="3.2" fill="{c}"/><text x="{x + 28:.0f}" y="256" font-size="13" font-weight="500" fill="{TXT}">{t}</text>')
+        x += w + 10
+    p.append(fade_ticker(["turning raw data into decisions.", "building models that learn.", "teaching machines to predict.", "shipping ML that works in the real world."],
+                         500, 312, 16, f'text-anchor="middle" font-size="22" font-style="italic" fill="{TXT}" {SERIF}'))
     n = 52
     for i in range(n):
         env = math.sin(math.pi * (i + .5) / n) ** .8
-        hs = [max(4, env * rnd.uniform(8, 44)) for _ in range(3)]
+        hs = [max(4, env * rnd.uniform(6, 34)) for _ in range(3)]
         hs.append(hs[0])
-        x = 37 + i * 18
-        p.append(f'<rect x="{x}" width="8" rx="4" fill="url(#{u}h)" opacity=".8" y="{310 - hs[0] / 2:.1f}" height="{hs[0]:.1f}">'
+        x_ = 37 + i * 18
+        p.append(f'<rect x="{x_}" width="8" rx="4" fill="url(#{u}h)" opacity=".75" y="{352 - hs[0] / 2:.1f}" height="{hs[0]:.1f}">'
                  f'<animate attributeName="height" values="{";".join(f"{h:.1f}" for h in hs)}" dur="{rnd.uniform(1.4, 2.8):.1f}s" repeatCount="indefinite"/>'
-                 f'<animate attributeName="y" values="{";".join(f"{310 - h / 2:.1f}" for h in hs)}" dur="{rnd.uniform(1.4, 2.8):.1f}s" repeatCount="indefinite"/></rect>')
-    p.append(f'<circle cx="34" cy="34" r="4" fill="{MI}"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>'
-             f'<text x="48" y="38" font-size="12.5" fill="{MUT}" {MONO}>currently building and learning</text>')
+                 f'<animate attributeName="y" values="{";".join(f"{352 - h / 2:.1f}" for h in hs)}" dur="{rnd.uniform(1.4, 2.8):.1f}s" repeatCount="indefinite"/></rect>')
     return svg(W, H, "".join(p), defs)
 
 
