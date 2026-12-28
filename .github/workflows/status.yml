@@ -1,0 +1,41 @@
+name: Status board
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # every day at 06:00 in India
+  workflow_dispatch: # the "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-board
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pillow
+
+      - name: Draw the board
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/status_board.py out/board.webp
+
+      # The picture goes to its own branch, "live", which always holds exactly one commit. The main branch stays free of
+      # daily commits, and the bot does not show up as a contributor.
+      - name: Publish it on the live branch
+        run: |
+          cd out
+          git init -q -b live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add board.webp
+          git commit -q -m "Status board"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live

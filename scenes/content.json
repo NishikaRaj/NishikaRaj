@@ -1,0 +1,71 @@
+{
+  "name": "NISHIKA",
+  "line": [
+    "I teach models.",
+    "Then I send them to work."
+  ],
+  "projects": {
+    "worldsim": {
+      "title": [
+        "WORLDSIM"
+      ]
+    },
+    "neuralquest": {
+      "title": [
+        "NEURALQUEST"
+      ],
+      "chart": "REWARD IN EPISODES 1 TO 150"
+    },
+    "speech": {
+      "title": [
+        "SPEECH EMOTION",
+        "RECOGNITION"
+      ]
+    },
+    "transactions": {
+      "title": [
+        "TRANSACTION",
+        "INTELLIGENCE"
+      ],
+      "bin": "REVIEW"
+    },
+    "agrifeed": {
+      "title": [
+        "AGRIFEED"
+      ]
+    },
+    "palette": {
+      "title": [
+        "PALETTE",
+        "GENERATOR"
+      ]
+    }
+  },
+  "toolbox": {
+    "title": "TOOLBOX",
+    "tools": [
+      ["python", "Python", "#5b9bd5"],
+      ["pytorch", "PyTorch", "#ff6f4e"],
+      ["tensorflow", "TensorFlow", "#ff9a3d"],
+      ["scikitlearn", "scikit-learn", "#ffab4a"],
+      ["numpy", "NumPy", "#6fb2ea"],
+      ["pandas", "pandas", "#b79bf0"],
+      ["plotly", "Plotly", "#8f9dff"],
+      ["streamlit", "Streamlit", "#ff6b6b"],
+      ["fastapi", "FastAPI", "#3fd0b4"],
+      ["flask", "Flask", "#f4e6cc"],
+      ["javascript", "JavaScript", "#f7dc4a"],
+      ["typescript", "TypeScript", "#5ea2ee"],
+      ["react", "React", "#6fdcf5"],
+      ["nextdotjs", "Next.js", "#f4e6cc"],
+      ["threedotjs", "Three.js", "#f4e6cc"],
+      ["git", "Git", "#ff7a55"]
+    ]
+  },
+  "signs": {
+    "email": "EMAIL",
+    "linkedin": "LINKEDIN",
+    "portfolio": "PORTFOLIO"
+  },
+  "footer": "And then they learn again."
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Scene</title>
+<link rel="icon" href="data:," />
+<style>
+  body { margin: 0; background: #0d1117; display: grid; place-items: center; min-height: 100vh; }
+  canvas { max-width: 100vw; height: auto; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+  // play.html?scene=banner plays a scene in the browser. render.py uses window.frame() to take finished frames.
+  import { loadFonts } from "./world.js";
+  const query = new URLSearchParams(location.search);
+  await loadFonts();
+  const content = await (await fetch("content.json")).json();
+  const { default: build } = await import(`./${query.get("scene")}.js`);
+  const show = await build({ content, narrow: query.has("narrow"), pick: query.get("pick") });
+  document.body.append(show.stage.renderer.domElement);
+  window.info = { duration: show.duration, still: show.still ?? 0, width: show.stage.width, height: show.stage.height, spots: show.spots };
+  window.frame = (t, samples) => {
+    show.update(show.duration ? ((t % show.duration) + show.duration) % show.duration : 0);
+    show.stage.render(samples);
+  };
+  if (!query.has("capture")) {
+    const start = performance.now();
+    (function tick() {
+      window.frame((performance.now() - start) / 1000, 6);
+      requestAnimationFrame(tick);
+    })();
+  }
+  window.ready = true;
+</script>
