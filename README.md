@@ -21,7 +21,6 @@
 <!-- Quick Navigation -->
 <p align="center">
   <a href="#-featured-aiml-systems"><strong>Projects</strong></a> •
-  <a href="#-interactive-lab"><strong>Interactive Lab</strong></a> •
   <a href="#-neural-stack"><strong>Tech Stack</strong></a> •
   <a href="#-telemetry"><strong>Telemetry</strong></a> •
   <a href="#-connect"><strong>Connect</strong></a>
@@ -37,7 +36,7 @@ I build **applied AI & machine learning systems** across computer vision, audio 
 
 - **Current Focus:** Computer vision pipelines, autonomous RL agents, and real-time ML analytics
 - **Core Languages:** Python, C++, and JavaScript — backed by clustering, deep learning, and end-to-end inference pipelines
-- **Collaboration:** Open to AI/ML projects, hackathons (SIH & beyond), and research builds
+- **Collaboration:** Open to collaboration on any AI/ML project
 
 ---
 
@@ -46,16 +45,16 @@ I build **applied AI & machine learning systems** across computer vision, audio 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=Palette"><img src="./assets/palette-generator.svg" alt="Palette Generator" width="100%" /></a>
+      <a href="https://github.com/NishikaRaj/Python-Palette-Generator"><img src="./assets/palette-generator.svg" alt="Palette Generator" width="100%" /></a>
       <h3>Palette Generator</h3>
       <p>K-Means clustering to extract color palettes from images.</p>
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=Palette"><strong>Open repo →</strong></a>
+      <a href="https://github.com/NishikaRaj/Python-Palette-Generator"><strong>Open repo →</strong></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=Speech"><img src="./assets/speech-emotion.svg" alt="Speech Emotion Recognition" width="100%" /></a>
+      <a href="https://github.com/NishikaRaj/speech-emotion-recognition"><img src="./assets/speech-emotion.svg" alt="Speech Emotion Recognition" width="100%" /></a>
       <h3>Speech Emotion Recognition</h3>
       <p>Classifying human emotion from speech audio with ML.</p>
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=Speech"><strong>Open repo →</strong></a>
+      <a href="https://github.com/NishikaRaj/speech-emotion-recognition"><strong>Open repo →</strong></a>
     </td>
   </tr>
   <tr>
@@ -66,60 +65,25 @@ I build **applied AI & machine learning systems** across computer vision, audio 
       <a href="https://github.com/NishikaRaj/WorldSim"><strong>Open repo →</strong></a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=Transaction"><img src="./assets/transaction-intelligence.svg" alt="Transaction Intelligence" width="100%" /></a>
+      <a href="https://github.com/NishikaRaj/Transaction-Intelligence-Dashboard"><img src="./assets/transaction-intelligence.svg" alt="Transaction Intelligence" width="100%" /></a>
       <h3>Transaction Intelligence</h3>
       <p>Financial analytics with ML-powered fraud detection.</p>
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=Transaction"><strong>Open repo →</strong></a>
+      <a href="https://github.com/NishikaRaj/Transaction-Intelligence-Dashboard"><strong>Open repo →</strong></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=AgriFeed"><img src="./assets/agrifeed.svg" alt="AgriFeed" width="100%" /></a>
-      <h3>AgriFeed</h3>
-      <p>Cattle feed and silage quality analysis via computer vision.</p>
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=AgriFeed"><strong>Open repo →</strong></a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=NeuralQuest"><img src="./assets/neuralquest.svg" alt="NeuralQuest" width="100%" /></a>
+      <a href="https://github.com/NishikaRaj/NeuralQuest"><img src="./assets/neuralquest.svg" alt="NeuralQuest" width="100%" /></a>
       <h3>NeuralQuest</h3>
       <p>Deep reinforcement learning for autonomous navigation.</p>
-      <a href="https://github.com/NishikaRaj?tab=repositories&q=NeuralQuest"><strong>Open repo →</strong></a>
+      <a href="https://github.com/NishikaRaj/NeuralQuest"><strong>Open repo →</strong></a>
     </td>
   </tr>
 </table>
 
 ---
 
-## `02` // Interactive Lab
-
-<details>
-  <summary><strong>Explore by AI/ML Domain (click to expand)</strong></summary>
-  <br />
-
-| Domain | Focus Areas | Project Mapping |
-| :--- | :--- | :--- |
-| **Computer Vision** | Image clustering, visual quality analysis, deep learning workflows | [Palette Generator](https://github.com/NishikaRaj?tab=repositories&q=Palette), [AgriFeed](https://github.com/NishikaRaj?tab=repositories&q=AgriFeed) |
-| **Audio & Signal ML** | Speech emotion classification from acoustic features | [Speech Emotion Recognition](https://github.com/NishikaRaj?tab=repositories&q=Speech) |
-| **Simulation & Analytics** | Graph/network modeling, leak-risk simulation, fraud detection | [WorldSim](https://github.com/NishikaRaj/WorldSim), [Transaction Intelligence](https://github.com/NishikaRaj?tab=repositories&q=Transaction) |
-| **Deep Reinforcement Learning** | Autonomous navigation policies & adaptive agent behavior | [NeuralQuest](https://github.com/NishikaRaj?tab=repositories&q=NeuralQuest) |
-
-</details>
-
-<details>
-  <summary><strong>Neural Pipeline Philosophy (click to expand)</strong></summary>
-  <br />
-
-```text
-[Raw Data / Signal] ──▶ [Feature & Representation Learning] ──▶ [Model / Agent] ──▶ [Live Insight]
-   images · audio         K-Means · acoustic · node graphs        ML · CV · DL         alerts · palettes
-   networks · txns        anomaly & reward shaping                Deep RL policies     quality · navigation
-```
-
-</details>
-
----
-
-## `03` // Neural Stack
+## `02` // Neural Stack
 
 <div align="center">
 
@@ -149,7 +113,7 @@ I build **applied AI & machine learning systems** across computer vision, audio 
 
 ---
 
-## `04` // Telemetry
+## `03` // Telemetry
 
 <div align="center">
 
@@ -176,7 +140,7 @@ I build **applied AI & machine learning systems** across computer vision, audio 
 
 ---
 
-## `05` // Connect
+## `04` // Connect
 
 <div align="center">
 
