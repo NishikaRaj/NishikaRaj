@@ -170,10 +170,10 @@ I build applied AI & machine learning systems across computer vision, audio inte
 
 <div align="center">
   <a href="https://github.com/NishikaRaj">
-    <img height="175" src="https://github-readme-stats.vercel.app/api?username=NishikaRaj&show_icons=true&hide_border=true&bg_color=0d1117&title_color=38bdf8&icon_color=a78bfa&text_color=cbd5e1&rank_icon=github" alt="NishikaRaj GitHub Stats" />
+    <img height="175" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=NishikaRaj&theme=github_dark" alt="GitHub Stats" />
   </a>
   <a href="https://github.com/NishikaRaj">
-    <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=NishikaRaj&layout=compact&hide_border=true&bg_color=0d1117&title_color=38bdf8&text_color=cbd5e1&langs_count=6" alt="Top Languages" />
+    <img height="175" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=NishikaRaj&theme=github_dark" alt="Top Languages" />
   </a>
   <br /><br />
   <a href="https://github.com/NishikaRaj">
@@ -181,6 +181,7 @@ I build applied AI & machine learning systems across computer vision, audio inte
   </a>
 </div>
 
+---
 ---
 ## `05` // Connect
 
